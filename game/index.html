@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Pair — spot the difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="masthead">
+    <div id="brand">
+      <h1>Postcard Pair</h1>
+      <p id="tagline">Two postcards from the same trip. Seven things changed between them.</p>
+    </div>
+    <div id="hud">
+      <div class="stat" id="stat-left">
+        <span class="stat-num" id="left-num">7</span>
+        <span class="stat-label">still to find</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="time-num">0:00</span>
+        <span class="stat-label">time</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="score-num">0</span>
+        <span class="stat-label">score</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="streak-num">×1</span>
+        <span class="stat-label">streak</span>
+      </div>
+    </div>
+  </header>
+
+  <nav id="levels" aria-label="Postcards"></nav>
+
+  <section id="stage">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="560" height="420"></canvas>
+      <figcaption><span class="panel-tag">Original</span><span class="panel-name" id="name-left"></span></figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="560" height="420"></canvas>
+      <figcaption><span class="panel-tag alt">Altered</span><span class="panel-name" id="name-right"></span></figcaption>
+    </figure>
+    <div id="lens" hidden><canvas id="lens-canvas" width="150" height="150"></canvas></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">Postcard complete</p>
+        <h2 id="overlay-title">All seven found</h2>
+        <p id="overlay-stars" aria-label="stars"></p>
+        <p id="overlay-detail"></p>
+        <div id="overlay-buttons">
+          <button id="btn-replay" type="button">Replay</button>
+          <button id="btn-next" type="button">Next postcard →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="underbar">
+    <div id="progress" aria-label="Progress"></div>
+    <p id="message" role="status">Click a difference on either postcard.</p>
+    <div id="controls">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-sound" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  </section>
+
+  <footer id="found-bar">
+    <span id="found-title">Found:</span>
+    <ul id="found-list"></ul>
+    <span id="keys">Keys: arrows move the ring · Enter marks · H hint · R restart · 1–6 postcard</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
